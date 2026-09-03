@@ -8,6 +8,7 @@ import java.time.LocalDate;
 @Entity
 @Data
 @NoArgsConstructor
+@Table(name = "TB_PET")
 
 public class PetModel implements Serializable {
     @Id
