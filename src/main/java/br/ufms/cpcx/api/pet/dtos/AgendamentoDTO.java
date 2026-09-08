@@ -1,5 +1,6 @@
 package br.ufms.cpcx.api.pet.dtos;
 
+import br.ufms.cpcx.api.pet.models.AgendamentoModel;
 import br.ufms.cpcx.api.pet.models.TipoServicoEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,9 +13,16 @@ import java.time.LocalDateTime;
 public record AgendamentoDTO (
         @NotBlank @Size String petId,
         @NotNull TipoServicoEnum tipoServico,
-        @NotNull LocalDateTime dataHorario
+        @NotNull LocalDateTime dataHorario,
         @NotNull BigDecimal valor,
         @NotBlank @Size (max = 300) String observacoes
 ){
-
+    public AgendamentoModel toModel(){
+        AgendamentoModel agendamentoModel = new AgendamentoModel();
+        agendamentoModel.setDataHorario(this.dataHorario);
+        agendamentoModel.setTipoServico(this.tipoServico);
+        agendamentoModel.setValor(this.valor);
+        agendamentoModel.setObservacoes(this.observacoes);
+        return agendamentoModel;
+    }
 }
