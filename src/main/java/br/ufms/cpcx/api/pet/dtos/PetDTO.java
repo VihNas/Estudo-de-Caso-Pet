@@ -1,4 +1,4 @@
-package dtos;
+package br.ufms.cpcx.api.pet.dtos;
 
 import br.ufms.cpcx.api.pet.models.PetModel;
 import jakarta.validation.constraints.NotBlank;
@@ -27,5 +27,6 @@ public record PetDTO (
         petModel.setEndereco(endereco);
         petModel.setHistoricoObservacoes(historicoObservacoes);
         petModel.setDataCadastro(dataCadastro);
+        return petModel;
     }
 }
