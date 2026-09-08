@@ -1,4 +1,38 @@
 package br.ufms.cpcx.api.pet.services;
 
+import br.ufms.cpcx.api.pet.models.AgendamentoModel;
+import br.ufms.cpcx.api.pet.models.PetModel;
+import br.ufms.cpcx.api.pet.repositories.AgendamentoRepository;
+import br.ufms.cpcx.api.pet.repositories.PetRepository;
+import jakarta.transaction.Transactional;
+import org.hibernate.query.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.Optional;
+
 public class AgendamentoService {
+    final AgendamentoRepository agendamentoRepository;
+    final PetRepository petRepository;
+
+    public AgendamentoService(AgendamentoRepository agendamentoRepository, PetRepository petRepository) {
+        this.agendamentoRepository = agendamentoRepository;
+        this.petRepository = petRepository;
+    }
+    @Transactional
+    public AgendamentoModel save(AgendamentoModel agendamentoModel) {
+        return agendamentoRepository.save(agendamentoModel);
+    }
+    @Transactional
+    public void delete(AgendamentoModel agendamentoModel) {
+        agendamentoRepository.delete(agendamentoModel);
+    }
+    public Page<AgendamentoModel> findAll(Pageable pageable) {
+        return agendamentoRepository.findAll(pageable);
+    }
+    public Optional<AgendamentoModel> findById(Long id) {
+        return agendamentoRepository.findById(id);
+    }
+    public Optional<PetModel> findPetById(Long petId) {
+        return petRepository.findById(petId);
+    }
 }

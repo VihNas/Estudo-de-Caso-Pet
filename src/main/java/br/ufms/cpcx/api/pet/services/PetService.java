@@ -32,7 +32,7 @@ public class PetService {
     public Optional<PetModel> findById(Long id) {
         return petRepository.findById(id);
     }
-    public boolean existsByNomeAndNomeTutor(String nome) {
+    public boolean existsByNomeAndNomeTutor(String nome, String nomeTutor) {
         return petRepository.existsByNomeAndNomeTutor(nome, nomeTutor);
     }
 }

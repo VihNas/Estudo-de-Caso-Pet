@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @Table(name = "TB_AGENDAMENTO_SERVICO")
-public class AgendamentoModel implements Serializable {
+public class AgendamentoModel extends PetModel implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
