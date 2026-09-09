@@ -29,3 +29,12 @@ Content-Type: application/json
 PUT http://localhost:8080/v1/pet/1
 Content-Type: application/json
 
+{
+    "nome": "Theo",
+    "especieRaca": "Lhasa-Apso",
+    "idade": "10 anos",
+    "nomeTutor": "Vitória Nascimento",
+    "telefoneTutor": "67 999998888",
+    "endereco": "Rua Rio Verde, 41",
+    "historicoObservacoes": "Dermatite"
+}

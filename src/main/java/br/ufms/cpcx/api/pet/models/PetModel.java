@@ -38,4 +38,10 @@ public class PetModel implements Serializable {
 
     @Column(nullable = false, updatable=false)
     private LocalDate dataCadastro;
+
+    // Preenche a data atual do sistema automaticamente antes do insert no banco
+    @PrePersist
+    public void prePersist() {
+        this.dataCadastro = LocalDate.now();
+    }
 }
