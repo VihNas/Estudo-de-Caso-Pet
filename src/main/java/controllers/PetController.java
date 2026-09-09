@@ -3,10 +3,13 @@ package controllers;
 import br.ufms.cpcx.api.pet.dtos.PetDTO;
 import br.ufms.cpcx.api.pet.services.PetService;
 import jakarta.validation.Valid;
+import org.hibernate.query.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @CrossOrigin (origins = "*", maxAge = 3600)
@@ -23,5 +26,14 @@ public class PetController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflict: This pet already exists!");
         }
             return ResponseEntity.status(HttpStatus.CREATED).body(petService.save(petDTO.toModel()))
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> getPetById(@PathVariable long id) {
+        var pet = petService.findById(id);
+        if (pet.isPresent() == false) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND) .body("Pet nao encontrado");
+        }
+        return ResponseEntity.status(HttpStatus.OK) .body(pet.get());
     }
 }
