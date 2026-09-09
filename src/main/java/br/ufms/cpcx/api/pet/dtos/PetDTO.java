@@ -14,8 +14,7 @@ public record PetDTO (
     @NotBlank @Size (max = 100) String nomeTutor,
     @NotBlank @Size (max = 20) String telefoneTutor,
     @NotBlank @Size (max = 200) String endereco,
-    @NotBlank @Size (max = 300) String historicoObservacoes,
-    @NotNull LocalDate dataCadastro
+    @NotBlank @Size (max = 300) String historicoObservacoes
 ){
     public PetModel toModel(){
         PetModel petModel = new PetModel();
@@ -26,7 +25,6 @@ public record PetDTO (
         petModel.setTelefoneTutor(telefoneTutor);
         petModel.setEndereco(endereco);
         petModel.setHistoricoObservacoes(historicoObservacoes);
-        petModel.setDataCadastro(dataCadastro);
         return petModel;
     }
 }

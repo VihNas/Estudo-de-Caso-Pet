@@ -38,3 +38,12 @@ Content-Type: application/json
     "endereco": "Rua Rio Verde, 41",
     "historicoObservacoes": "Dermatite"
 }
+
+### Excluir
+DELETE http://localhost:8080/v1/pet/1
+Content-Type: application/json
+
+{
+}
+
+
