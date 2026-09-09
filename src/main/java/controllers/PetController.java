@@ -36,4 +36,9 @@ public class PetController {
         }
         return ResponseEntity.status(HttpStatus.OK) .body(pet.get());
     }
+    @GetMapping
+    public ResponseEntity<Object> getPetById(@PathVariable(value = "id") Long id){
+        var pets = petService.findAll(pageable);
+        return ResponseEntity.status(HttpStatus.OK) .body((Page) pets);
+    }
 }
