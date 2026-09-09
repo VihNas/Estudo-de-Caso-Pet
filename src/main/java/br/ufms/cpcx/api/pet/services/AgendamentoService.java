@@ -7,9 +7,11 @@ import br.ufms.cpcx.api.pet.repositories.PetRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
 public class AgendamentoService {
     final AgendamentoRepository agendamentoRepository;
     final PetRepository petRepository;
@@ -26,10 +28,10 @@ public class AgendamentoService {
     public void delete(AgendamentoModel agendamentoModel) {
         agendamentoRepository.delete(agendamentoModel);
     }
-    public Page<PetModel> findAll(Pageable pageable) {
+    public Page<AgendamentoModel> findAll(Pageable pageable) {
         return agendamentoRepository.findAll(pageable);
     }
-    public Optional<PetModel> findById(Long id) {
+    public Optional<AgendamentoModel> findById(Long id) {
         return agendamentoRepository.findById(id);
     }
     public Optional<PetModel> findPetById(Long petId) {

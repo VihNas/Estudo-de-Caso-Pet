@@ -22,11 +22,11 @@ public class PetController {
     }
 
     @PostMapping
-    public ResponseEntity<Object> savePet(@RequestBody @Valid PetDTO petDto) {
-        if (petService.existsByNomeAndNomeTutor(petDto.nome(), petDto.nomeTutor())) {
+    public ResponseEntity<Object> savePet(@RequestBody @Valid PetDTO petDTO) {
+        if (petService.existsByNomeAndNomeTutor(petDTO.nome(), petDTO.nomeTutor())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflict: This pet already exists!");
         }
-        return ResponseEntity.status(HttpStatus.CREATED).body(petService.save(petDto.toModel()));
+        return ResponseEntity.status(HttpStatus.CREATED).body(petService.save(petDTO.toModel()));
     }
 
     @GetMapping("/{id}")

@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record AgendamentoDTO (
-        @NotBlank @Size String petId,
+        @NotNull Long petId,
         @NotNull TipoServicoEnum tipoServico,
         @NotNull LocalDateTime dataHorario,
         @NotNull BigDecimal valor,
