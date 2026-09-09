@@ -5,6 +5,8 @@ import br.ufms.cpcx.api.pet.models.PetModel;
 import br.ufms.cpcx.api.pet.services.AgendamentoService;
 import br.ufms.cpcx.api.pet.services.PetService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,8 +14,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
-@CrossOrigin
-@RequestMapping
+@CrossOrigin (origins="*", maxAge = 3600)
+@RequestMapping("v1/agendamento")
 public class AgendamentoController {
     final AgendamentoService agendamentoService;
 
@@ -34,11 +36,20 @@ public class AgendamentoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> getAgendamentoById(@PathVariable(value = "id") Long id){
-        Optional<PetModel> agendamentoModelOptional = agendamentoService.findById(id);
+        var agendamentoModelOptional = agendamentoService.findById(id);
         if (!agendamentoModelOptional.isPresent()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
         }
         return ResponseEntity.status(HttpStatus.OK).body(agendamentoModelOptional.get()) ;
     }
 
+    @GetMapping
+    public ResponseEntity<Object> getAgendamentos(@PageableDefault (page=0, size=10, sort= "id") Pageable pageable){
+        var agendamentoModelOptional= agendamentoService.findAll(pageable);
+        if(!agendamentoModelOptional.isLast()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
+        }
+        agendamentoService.delete(agendamentoModelOptional.get());
+        return ResponseEntity.status(HttpStatus.OK).body("Agendamentos deleted.") ;
+    }
 }
