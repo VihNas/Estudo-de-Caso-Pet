@@ -46,4 +46,31 @@ Content-Type: application/json
 {
 }
 
+### REQUISIÇÕES: AGENDAMENTO DE SERVIÇO
+### Cadastrar Agendamento
+POST http://localhost:8080/v1/agendamento
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "tipoServico": "Banho e Tosa",
+  "dataHorario": "2026-09-15 14:30",
+  "valor": 90.00,
+  "status": "Agendado",
+  "observacoes": "Usar xampu neutro para peles sensíveis."
+}
+
+###Buscar Agendamento por ID
+GET http://localhost:8080/v1/agendamento/1
+Content-Type: application/json
+
+{
+}
+
+###Listar Agendamentos
+GET http://localhost:8080/v1/agendamento?size=5&page=0
+Content-Type: application/json
+
+{
+}
 
