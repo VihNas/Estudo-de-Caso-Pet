@@ -22,26 +22,26 @@ public class PetController {
 
     @PostMapping
     public ResponseEntity<Object>savePet(@RequestBody @Valid PetDTO petDTO) {
-        if(petService.existsByNomeAndNomeTutor(petDTO.nome(), petDTO.nomeTutor()){
+        if(petService.existsByNomeAndNomeTutor(petDTO.nome(), petDTO.nomeTutor())){
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflict: This pet already exists!");
         }
-            return ResponseEntity.status(HttpStatus.CREATED).body(petService.save(petDTO.toModel()))
+            return ResponseEntity.status(HttpStatus.CREATED).body(petService.save(petDTO.toModel()));
     }
 
-    @GetMapping
-    public ResponseEntity<Object> getPetById(@PathVariable long id) {
-        var pet = petService.findById(id);
-        if (pet.isPresent() == false) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND) .body("Pet nao encontrado");
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getPetById(@PathVariable(value = "id") Long id) {
+        var petModelOptional = petService.findById(id);
+        if (!petModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
         }
-        return ResponseEntity.status(HttpStatus.OK) .body(pet.get());
+        return ResponseEntity.status(HttpStatus.OK).body(petModelOptional.get());
     }
     @GetMapping
     public ResponseEntity<Object> getPetById(@PathVariable(value = "id") Long id){
         var pets = petService.findAll(pageable);
         return ResponseEntity.status(HttpStatus.OK) .body((Page) pets);
     }
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<Object> deletarPet(@PathVariable Long id) {
         var pet = petService.findById(id);
         if (pet.isPresent() == false) {
