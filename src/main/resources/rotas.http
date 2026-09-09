@@ -74,3 +74,22 @@ Content-Type: application/json
 {
 }
 
+###Atualizar Agendamento
+PUT http://localhost:8080/v1/agendamento/1
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "tipoServico": "Banho e Tosa",
+  "dataHorario": "2026-09-15 14:30",
+  "valor": 90.00,
+  "status": "Em Andamento",
+  "observacoes": "Pet calmo durante os procedimentos."
+}
+
+###Excluir Agendamento
+DELETE http://localhost:8080/v1/agendamento/1
+Content-Type: application/json
+
+{
+}
