@@ -41,4 +41,13 @@ public class PetController {
         var pets = petService.findAll(pageable);
         return ResponseEntity.status(HttpStatus.OK) .body((Page) pets);
     }
+    @DeleteMapping
+    public ResponseEntity<Object> deletarPet(@PathVariable Long id) {
+        var pet = petService.findById(id);
+        if (pet.isPresent() == false) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND) .body("Pet nao encontrado");
+        }
+        petService.delete(pet.get());
+        return ResponseEntity.status(HttpStatus.OK) .body("Pet deletado com sucesso!");
+    }
 }
