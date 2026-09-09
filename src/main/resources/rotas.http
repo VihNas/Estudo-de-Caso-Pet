@@ -1,0 +1,31 @@
+### Cadastrar Pet 1
+POST http://localhost:8080/v1/pet
+Content-Type: application/json
+
+{
+  "nome": "Theo",
+  "especieRaca": "Lhasa-Apso",
+  "idade": "10 anos",
+  "nomeTutor": "Vitória Nascimento",
+  "telefoneTutor": "67 999990000",
+  "endereco": "Rua Rio Verde, 41",
+  "historicoObservacoes": "Dermatite"
+}
+### Busca por Id
+GET http://localhost:8080/v1/pet/1
+Content-Type: application/json
+
+{
+}
+
+###Listar Pets
+GET http://localhost:8080/v1/pet?size=5&page=0
+Content-Type: application/json
+
+{
+}
+
+###Atualizar
+PUT http://localhost:8080/v1/pet/1
+Content-Type: application/json
+
