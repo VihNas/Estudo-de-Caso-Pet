@@ -58,4 +58,29 @@ public class AgendamentoController {
         agendamentoService.delete(agendamentoModelOptional.get());
         return ResponseEntity.status(HttpStatus.OK).body("Agendamento deleted successfully.");
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updateAgendamento(
+            @PathVariable(value = "id") Long id,
+            @RequestBody @Valid AgendamentoDTO agendamentoDTO) {
+
+        var agendamentoModelOptional = agendamentoService.findById(id);
+        if (!agendamentoModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
+        }
+
+        var petModelOptional = agendamentoService.findPetById(agendamentoDTO.petId());
+        if (!petModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+        }
+
+        var agendamentoModel = agendamentoModelOptional.get();
+        agendamentoModel.setPet(petModelOptional.get());
+        agendamentoModel.setTipoServico(agendamentoDTO.tipoServico());
+        agendamentoModel.setDataHorario(agendamentoDTO.dataHorario());
+        agendamentoModel.setValor(agendamentoDTO.valor());
+        agendamentoModel.setStatus(agendamentoDTO.status());
+        agendamentoModel.setObservacoes(agendamentoDTO.observacoes());
+
+        return ResponseEntity.status(HttpStatus.OK).body(agendamentoService.save(agendamentoModel));
+    }
 }
