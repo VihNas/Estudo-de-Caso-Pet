@@ -53,10 +53,10 @@ Content-Type: application/json
 
 {
   "petId": 1,
-  "tipoServico": "Banho e Tosa",
-  "dataHorario": "2026-09-15 14:30",
+  "tipoServico": "BANHO_E_TOSA",
+  "dataHorario": "2026-09-15T14:30:00",
   "valor": 90.00,
-  "status": "Agendado",
+  "status": "AGENDADO",
   "observacoes": "Usar xampu neutro para peles sensíveis."
 }
 
