@@ -1,49 +1,44 @@
+### REQUISIÇÕES: PET
 ### Cadastrar Pet 1
 POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "Theo",
+  "nome": "Penny",
   "especieRaca": "Lhasa-Apso",
-  "idade": "10 anos",
+  "idade": "7 anos",
   "nomeTutor": "Vitória Nascimento",
   "telefoneTutor": "67 999990000",
   "endereco": "Rua Rio Verde, 41",
-  "historicoObservacoes": "Dermatite"
+  "historicoObservacoes": "Sem Observações"
 }
+
 ### Busca por Id
-GET http://localhost:8080/v1/pet/2
+GET http://localhost:8080/v1/pet/102
 Content-Type: application/json
 
 {
 }
 
-###Listar Pets
+### Listar Pets
 GET http://localhost:8080/v1/pet?size=5&page=0
 Content-Type: application/json
 
 {
 }
 
-###Atualizar
-PUT http://localhost:8080/v1/pet/2
+### Atualizar Pet
+PUT http://localhost:8080/v1/pet/102
 Content-Type: application/json
 
 {
-    "nome": "Theo",
-    "especieRaca": "Lhasa-Apso",
-    "idade": "10 anos",
-    "nomeTutor": "Vitória Nascimento",
-    "telefoneTutor": "67 999998888",
-    "endereco": "Rua Rio Verde, 41",
-    "historicoObservacoes": "Dermatite"
-}
-
-### Excluir
-DELETE http://localhost:8080/v1/pet/2
-Content-Type: application/json
-
-{
+  "nome": "Penny",
+  "especieRaca": "Lhasa-Apso",
+  "idade": "7 anos",
+  "nomeTutor": "Vitória Nascimento",
+  "telefoneTutor": "67 999998888",
+  "endereco": "Rua Rio Verde, 41",
+  "historicoObservacoes": "Sem Observações"
 }
 
 ### REQUISIÇÕES: AGENDAMENTO DE SERVIÇO
@@ -52,43 +47,50 @@ POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 2,
-  "tipoServico": "BANHO_E_TOSA",
+  "petId": 102,
+  "tipoServico": "BANHO",
   "dataHorario": "2026-09-15T14:30:00",
   "valor": 90.00,
   "status": "AGENDADO",
   "observacoes": "Usar xampu neutro para peles sensíveis."
 }
 
-###Buscar Agendamento por ID
-GET http://localhost:8080/v1/agendamento/2
+### Buscar Agendamento por ID
+GET http://localhost:8080/v1/agendamento/52
 Content-Type: application/json
 
 {
 }
 
-###Listar Agendamentos
+### Listar Agendamentos
 GET http://localhost:8080/v1/agendamento?size=5&page=0
 Content-Type: application/json
 
 {
 }
 
-###Atualizar Agendamento
+### Atualizar Agendamento
 PUT http://localhost:8080/v1/agendamento/1
 Content-Type: application/json
 
 {
-  "petId": 1,
-  "tipoServico": "BANHO_E_TOSA",
+  "petId": 2,
+  "tipoServico": "TOSA",
   "dataHorario": "2026-09-15T14:30:00",
   "valor": 90.00,
   "status": "EM_ANDAMENTO",
   "observacoes": "Pet calmo durante os procedimentos."
 }
 
-###Excluir Agendamento
+### Excluir Agendamento
 DELETE http://localhost:8080/v1/agendamento/1
+Content-Type: application/json
+
+{
+}
+
+### Excluir Pet
+DELETE http://localhost:8080/v1/pet/102
 Content-Type: application/json
 
 {
