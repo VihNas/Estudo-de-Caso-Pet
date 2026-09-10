@@ -95,3 +95,7 @@ Content-Type: application/json
 
 {
 }
+
+### Consulta Útil 1: Buscar Pets por Nome do Tutor (PathVariable)
+GET http://localhost:8080/v1/pet/tutor/Vitória
+Content-Type: application/json

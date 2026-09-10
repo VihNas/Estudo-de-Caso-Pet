@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -68,5 +69,9 @@ public class PetController {
         }
         petService.delete(petModelOptional.get());
         return ResponseEntity.status(HttpStatus.OK).body("Pet deleted successfully.");
+    }
+    @GetMapping("/tutor/{nomeTutor}")
+    public ResponseEntity<List<PetModel>> getPetsByTutor(@PathVariable(value = "nomeTutor") String nomeTutor) {
+        return ResponseEntity.status(HttpStatus.OK).body(petService.findByNomeTutor(nomeTutor));
     }
 }
