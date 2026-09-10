@@ -1,10 +1,10 @@
 package br.ufms.cpcx.api.pet.models;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Table(name = "TB_AGENDAMENTO_SERVICO")
 public class AgendamentoModel implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
@@ -21,19 +23,19 @@ public class AgendamentoModel implements Serializable {
     private PetModel pet;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false,length =50)
-    private TipoServicoEnum TipoServico;
+    @Column(nullable = false, length = 50)
+    private TipoServicoEnum tipoServico;
 
     @Column(nullable = false)
     private LocalDateTime dataHorario;
 
     @Column(nullable = false)
-    private BigDecimal Valor;
+    private BigDecimal valor;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length =20)
-    private StatusEnum Status;
+    @Column(nullable = false, length = 20)
+    private StatusEnum status;
 
     @Column(length = 500)
-    private String Observacoes;
+    private String observacoes;
 }

@@ -2,6 +2,7 @@ package br.ufms.cpcx.api.pet.controllers;
 
 import br.ufms.cpcx.api.pet.dtos.AgendamentoDTO;
 import br.ufms.cpcx.api.pet.models.AgendamentoModel;
+import br.ufms.cpcx.api.pet.models.StatusEnum;
 import br.ufms.cpcx.api.pet.services.AgendamentoService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -11,6 +12,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -82,5 +85,11 @@ public class AgendamentoController {
         agendamentoModel.setObservacoes(agendamentoDTO.observacoes());
 
         return ResponseEntity.status(HttpStatus.OK).body(agendamentoService.save(agendamentoModel));
+    }
+
+    @GetMapping("/filtro")
+    public ResponseEntity<List<AgendamentoModel>> getAgendamentosByStatus(
+            @RequestParam(value = "status") StatusEnum status) {
+        return ResponseEntity.status(HttpStatus.OK).body(agendamentoService.findByStatus(status));
     }
 }

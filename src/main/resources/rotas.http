@@ -96,6 +96,16 @@ Content-Type: application/json
 {
 }
 
-### Consulta Útil 1: Buscar Pets por Nome do Tutor (PathVariable)
-GET http://localhost:8080/v1/pet/tutor/Vitória
+### Consulta Útil 1: Buscar Pets por Nome do Tutor(PathVariable)
+GET http://localhost:8080/v1/pet/tutor/Nascimento
 Content-Type: application/json
+
+{
+}
+
+### Consulta Útil 2: Filtrar Agendamentos por Status(Query String)
+GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
+Content-Type: application/json
+
+{
+}

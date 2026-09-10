@@ -2,6 +2,7 @@ package br.ufms.cpcx.api.pet.services;
 
 import br.ufms.cpcx.api.pet.models.AgendamentoModel;
 import br.ufms.cpcx.api.pet.models.PetModel;
+import br.ufms.cpcx.api.pet.models.StatusEnum;
 import br.ufms.cpcx.api.pet.repositories.AgendamentoRepository;
 import br.ufms.cpcx.api.pet.repositories.PetRepository;
 import jakarta.transaction.Transactional;
@@ -9,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -36,5 +38,8 @@ public class AgendamentoService {
     }
     public Optional<PetModel> findPetById(Long petId) {
         return petRepository.findById(petId);
+    }
+    public List<AgendamentoModel> findByStatus(StatusEnum status) {
+        return agendamentoRepository.findByStatus(status);
     }
 }
