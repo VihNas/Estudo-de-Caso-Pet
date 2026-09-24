@@ -10,4 +10,5 @@ import java.util.List;
 @Repository
 public interface AgendamentoRepository extends JpaRepository<AgendamentoModel, Long> {
     List<AgendamentoModel> findByStatus(StatusEnum status);
+    boolean existsByPetId(Long petId);
 }

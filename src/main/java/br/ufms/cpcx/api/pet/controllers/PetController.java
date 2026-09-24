@@ -1,6 +1,7 @@
 package br.ufms.cpcx.api.pet.controllers;
 
 import br.ufms.cpcx.api.pet.dtos.PetDTO;
+import br.ufms.cpcx.api.pet.exceptions.PetVinculadoAgendamentoException;
 import br.ufms.cpcx.api.pet.models.PetModel;
 import br.ufms.cpcx.api.pet.services.PetService;
 import jakarta.validation.Valid;
@@ -67,9 +68,14 @@ public class PetController {
         if (!petModelOptional.isPresent()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
         }
-        petService.delete(petModelOptional.get());
+        try {
+            petService.delete(petModelOptional.get());
+        } catch (PetVinculadoAgendamentoException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
         return ResponseEntity.status(HttpStatus.OK).body("Pet deleted successfully.");
     }
+
     @GetMapping("/tutor/{nomeTutor}")
     public ResponseEntity<List<PetModel>> getPetsByTutor(@PathVariable(value = "nomeTutor") String nomeTutor) {
         return ResponseEntity.status(HttpStatus.OK).body(petService.findByNomeTutor(nomeTutor));
