@@ -14,7 +14,7 @@ Content-Type: application/json
 }
 
 ### Busca por Id
-GET http://localhost:8080/v1/pet/202
+GET http://localhost:8080/v1/pet/52
 Content-Type: application/json
 
 {
@@ -70,16 +70,16 @@ Content-Type: application/json
 }
 
 ### Atualizar Agendamento
-PUT http://localhost:8080/v1/agendamento/152
+POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 152,
-  "tipoServico": "TOSA",
-  "dataHorario": "2026-09-15T14:30:00",
-  "valor": 90.00,
-  "status": "EM_ANDAMENTO",
-  "observacoes": "Pet calmo durante os procedimentos."
+  "petId": 52,
+  "tipoServico": "VACINACAO",
+  "dataHorario": "2026-10-05T10:00:00",
+  "valor": 60.00,
+  "status": "AGENDADO",
+  "observacoes": "Teste do relacionamento"
 }
 
 ### Excluir Agendamento

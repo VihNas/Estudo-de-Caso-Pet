@@ -1,9 +1,13 @@
 package br.ufms.cpcx.api.pet.models;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.OnDelete;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Data
@@ -38,6 +42,11 @@ public class PetModel implements Serializable {
 
     @Column(nullable = false, updatable=false)
     private LocalDate dataCadastro;
+
+    @JsonIgnoreProperties("pet")
+    @OneToMany(mappedBy = "pet", fetch = FetchType.LAZY)
+    @OnDelete(action= OnDeleteAction.CASCADE)
+    private List<AgendamentoModel> agendamentos;
 
     // Preenche a data atual do sistema automaticamente antes do insert no banco
     @PrePersist

@@ -1,5 +1,6 @@
 package br.ufms.cpcx.api.pet.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,8 +19,9 @@ public class AgendamentoModel implements Serializable {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "pet_id", nullable = false)
+    @JsonIgnoreProperties("agendamentos")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "pet_id", foreignKey = @ForeignKey(name = "FK_PET"), nullable = false)
     private PetModel pet;
 
     @Enumerated(EnumType.STRING)
