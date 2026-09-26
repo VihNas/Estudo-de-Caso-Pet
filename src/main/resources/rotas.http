@@ -1,11 +1,10 @@
-### REQUISIÇÕES: PET
-### Cadastrar Pet 1
+###Cadastrar Pet
 POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "titi",
-  "especieRaca": "lhasa apso",
+  "nome": "Titi",
+  "especieRaca": "Lhasa-Apso",
   "idade": "4 anos",
   "nomeTutor": "Alice",
   "telefoneTutor": "67977774444",
@@ -13,41 +12,51 @@ Content-Type: application/json
   "historicoObservacoes": "Nenhuma"
 }
 
-### Busca por Id
-GET http://localhost:8080/v1/pet/52
+###Buscar pet por id
+GET http://localhost:8080/v1/pet/252
 Content-Type: application/json
 
 {
+
 }
 
-### Listar Pets
+###Listar pets (paginado)
 GET http://localhost:8080/v1/pet?size=5&page=0
 Content-Type: application/json
 
 {
+
 }
 
-### Atualizar Pet
-PUT http://localhost:8080/v1/pet/202
+###Atualizar pet
+PUT http://localhost:8080/v1/pet/252
 Content-Type: application/json
 
 {
-  "nome": "Penny",
+  "nome": "Titi",
   "especieRaca": "Lhasa-Apso",
-  "idade": "7 anos",
-  "nomeTutor": "Vitória Nascimento",
-  "telefoneTutor": "67 999998888",
-  "endereco": "Rua Rio Verde, 41",
-  "historicoObservacoes": "Sem Observações"
+  "idade": "4 anos",
+  "nomeTutor": "Alice",
+  "telefoneTutor": "67977778888",
+  "endereco": "Rua Verde, 12",
+  "historicoObservacoes": "Sem observações"
 }
 
-### REQUISIÇÕES: AGENDAMENTO DE SERVIÇO
-### Cadastrar Agendamento
+###Excluir pet
+DELETE http://localhost:8080/v1/pet/252
+Content-Type: application/json
+
+{
+
+}
+
+###AGENDAMENTO DE SERVIÇO
+###cadastrar agendamento
 POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 202,
+  "petId": 252,
   "tipoServico": "BANHO",
   "dataHorario": "2026-10-01T14:00:00",
   "valor": 80.00,
@@ -55,71 +64,51 @@ Content-Type: application/json
   "observacoes": "Teste de agendamento"
 }
 
-### Buscar Agendamento por ID
-GET http://localhost:8080/v1/agendamento/52
+###Buscar agendamento por id
+GET http://localhost:8080/v1/agendamento/202
 Content-Type: application/json
 
 {
+
 }
 
-### Listar Agendamentos
+###Listar agendamentos
 GET http://localhost:8080/v1/agendamento?size=5&page=0
 Content-Type: application/json
 
 {
-}
-
-### Atualizar Agendamento
-POST http://localhost:8080/v1/agendamento
-Content-Type: application/json
-
-{
-  "petId": 52,
-  "tipoServico": "VACINACAO",
-  "dataHorario": "2026-10-05T10:00:00",
-  "valor": 60.00,
-  "status": "AGENDADO",
-  "observacoes": "Teste do relacionamento"
-}
-
-### Excluir Agendamento
-DELETE http://localhost:8080/v1/agendamento/103
-Content-Type: application/json
-
-{
 
 }
 
-### Excluir Pet
-DELETE http://localhost:8080/v1/pet/202
-Content-Type: application/json
-
-{
-
-}
-
-### Consulta Útil 1: Buscar Pets por Nome do Tutor(PathVariable)
-GET http://localhost:8080/v1/pet/tutor/Nascimento
-Content-Type: application/json
-
-{
-
-}
-
-### Consulta Útil 2: Filtrar Agendamentos por Status(Query String)
-GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
-Content-Type: application/json
-
-{
-
-}
-
-###
-POST http://localhost:8080/v1/pet/252/agendamento
+### Atualizar agendamento
+PUT http://localhost:8080/v1/agendamento/202
 Content-Type: application/json
 
 {
   "petId": 252,
+  "tipoServico": "TOSA",
+  "dataHorario": "2026-10-05T10:00:00",
+  "valor": 90.00,
+  "status": "EM_ANDAMENTO",
+  "observacoes": "Pet calmo durante os procedimentos"
+}
+
+###Excluir agendamento
+DELETE http://localhost:8080/v1/agendamento/202
+Content-Type: application/json
+
+{
+
+}
+
+
+### ENDPOINTS ALTERNATIVOS (pet <=> agendamento)
+###Cadastrar agendamento vinculado direto a um pet
+POST http://localhost:8080/v1/pet/252/agendamento
+Content-Type: application/json
+
+{
+  "petId": 0,
   "tipoServico": "CONSULTA_VETERINARIA",
   "dataHorario": "2026-11-01T09:00:00",
   "valor": 150.00,
@@ -127,7 +116,7 @@ Content-Type: application/json
   "observacoes": "Consulta de rotina"
 }
 
-###
+###list gendamentos de um pet específico
 GET http://localhost:8080/v1/pet/252/agendamentos
 Content-Type: application/json
 
@@ -135,8 +124,42 @@ Content-Type: application/json
 
 }
 
-###
-GET http://localhost:8080/v1/agendamento?size=5&page=0
+### CONSULTAS UTEIS
+###Consulta Útil 1: Buscar pets por nome do iutor
+GET http://localhost:8080/v1/pet/tutor/Alice
+Content-Type: application/json
+
+{
+
+}
+
+### Consulta Útil 2: filtrar agendamentos por status
+GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
+Content-Type: application/json
+
+{
+
+}
+
+###TESTES DE REGRA DE NEGÓCIO (exceções)
+### excluir um pet que tem agendamento vinculado => 409 conflict
+DELETE http://localhost:8080/v1/pet/252
+Content-Type: application/json
+
+{
+
+}
+
+###excluir o agendamento primeiro
+DELETE http://localhost:8080/v1/agendamento/202
+Content-Type: application/json
+
+{
+
+}
+
+###Excluir o mesmo pet agora sem agendamento vinculado => 200 OK
+GET http://localhost:8080/v1/pet/252
 Content-Type: application/json
 
 {
