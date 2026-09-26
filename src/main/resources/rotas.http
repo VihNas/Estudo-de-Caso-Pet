@@ -4,12 +4,12 @@ POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "Bidu",
-  "especieRaca": "Cão - SRD",
-  "idade": "2 anos",
-  "nomeTutor": "Lucas",
-  "telefoneTutor": "67988887777",
-  "endereco": "Rua Teste, 999",
+  "nome": "titi",
+  "especieRaca": "lhasa apso",
+  "idade": "4 anos",
+  "nomeTutor": "Alice",
+  "telefoneTutor": "67977774444",
+  "endereco": "Rua Verde, 12",
   "historicoObservacoes": "Nenhuma"
 }
 
@@ -108,6 +108,27 @@ Content-Type: application/json
 
 ### Consulta Útil 2: Filtrar Agendamentos por Status(Query String)
 GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
+Content-Type: application/json
+
+{
+
+}
+
+###
+POST http://localhost:8080/v1/pet/252/agendamento
+Content-Type: application/json
+
+{
+  "petId": 252,
+  "tipoServico": "CONSULTA_VETERINARIA",
+  "dataHorario": "2026-11-01T09:00:00",
+  "valor": 150.00,
+  "status": "AGENDADO",
+  "observacoes": "Consulta de rotina"
+}
+
+###
+GET http://localhost:8080/v1/pet/252/agendamentos
 Content-Type: application/json
 
 {

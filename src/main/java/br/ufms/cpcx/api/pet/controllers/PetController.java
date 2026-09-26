@@ -85,7 +85,7 @@ public class PetController {
         return ResponseEntity.status(HttpStatus.OK).body(petService.findByNomeTutor(nomeTutor));
     }
 
-    @PostMapping
+    @PostMapping("/{id}/agendamento")
     public ResponseEntity<Object> saveAgendamentoForPet(@PathVariable(value="id") Long id, @RequestBody @Valid AgendamentoDTO agendamentoDTO) {
         Optional<PetModel> petModelOptional = petService.findById(id);
         if (!petModelOptional.isPresent()) {
@@ -96,5 +96,12 @@ public class PetController {
             return ResponseEntity.status(HttpStatus.CREATED).body(agendamentoService.save(agendamentoModel));
     }
 
-    @GetMapping("")
+    @GetMapping("/{id}/agendamentos")
+    public ResponseEntity<Object> getAgendamentoByPet(@PathVariable(value = "id") Long id) {
+        Optional<PetModel> petModelOptional = petService.findById(id);
+        if (!petModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(petModelOptional.get().getAgendamentos());
+    }
 }
