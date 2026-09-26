@@ -31,7 +31,7 @@ public class PetService {
     public void delete(PetModel petModel) {
         if (agendamentoRepository.existsByPetId(petModel.getId())) {
             throw new PetVinculadoAgendamentoException(
-                    "Não é possível excluir o pet" + petModel.getNome() +"pois ele possui agendamento vinculado"
+                    "Não é possível excluir o pet '" + petModel.getNome() + "' pois ele possui agendamento(s) vinculado(s)."
             );
         }
         petRepository.delete(petModel);

@@ -4,17 +4,17 @@ POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "Penny",
-  "especieRaca": "Lhasa-Apso",
-  "idade": "7 anos",
-  "nomeTutor": "Vitória Nascimento",
-  "telefoneTutor": "67 999990000",
-  "endereco": "Rua Rio Verde, 41",
-  "historicoObservacoes": "Sem Observações"
+  "nome": "Bidu",
+  "especieRaca": "Cão - SRD",
+  "idade": "2 anos",
+  "nomeTutor": "Lucas",
+  "telefoneTutor": "67988887777",
+  "endereco": "Rua Teste, 999",
+  "historicoObservacoes": "Nenhuma"
 }
 
 ### Busca por Id
-GET http://localhost:8080/v1/pet/102
+GET http://localhost:8080/v1/pet/202
 Content-Type: application/json
 
 {
@@ -28,7 +28,7 @@ Content-Type: application/json
 }
 
 ### Atualizar Pet
-PUT http://localhost:8080/v1/pet/102
+PUT http://localhost:8080/v1/pet/202
 Content-Type: application/json
 
 {
@@ -47,12 +47,12 @@ POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 102,
+  "petId": 202,
   "tipoServico": "BANHO",
-  "dataHorario": "2026-09-15T14:30:00",
-  "valor": 90.00,
+  "dataHorario": "2026-10-01T14:00:00",
+  "valor": 80.00,
   "status": "AGENDADO",
-  "observacoes": "Usar xampu neutro para peles sensíveis."
+  "observacoes": "Teste de agendamento"
 }
 
 ### Buscar Agendamento por ID
@@ -70,11 +70,11 @@ Content-Type: application/json
 }
 
 ### Atualizar Agendamento
-PUT http://localhost:8080/v1/agendamento/52
+PUT http://localhost:8080/v1/agendamento/152
 Content-Type: application/json
 
 {
-  "petId": 102,
+  "petId": 152,
   "tipoServico": "TOSA",
   "dataHorario": "2026-09-15T14:30:00",
   "valor": 90.00,
@@ -83,17 +83,19 @@ Content-Type: application/json
 }
 
 ### Excluir Agendamento
-DELETE http://localhost:8080/v1/agendamento/52
+DELETE http://localhost:8080/v1/agendamento/103
 Content-Type: application/json
 
 {
+
 }
 
 ### Excluir Pet
-DELETE http://localhost:8080/v1/pet/102
+DELETE http://localhost:8080/v1/pet/202
 Content-Type: application/json
 
 {
+
 }
 
 ### Consulta Útil 1: Buscar Pets por Nome do Tutor(PathVariable)
@@ -101,6 +103,7 @@ GET http://localhost:8080/v1/pet/tutor/Nascimento
 Content-Type: application/json
 
 {
+
 }
 
 ### Consulta Útil 2: Filtrar Agendamentos por Status(Query String)
@@ -108,4 +111,13 @@ GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
 Content-Type: application/json
 
 {
+
+}
+
+###
+GET http://localhost:8080/v1/agendamento?size=5&page=0
+Content-Type: application/json
+
+{
+
 }
