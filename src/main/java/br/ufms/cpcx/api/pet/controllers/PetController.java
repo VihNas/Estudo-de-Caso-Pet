@@ -1,8 +1,10 @@
 package br.ufms.cpcx.api.pet.controllers;
 
+import br.ufms.cpcx.api.pet.dtos.AgendamentoDTO;
 import br.ufms.cpcx.api.pet.dtos.PetDTO;
 import br.ufms.cpcx.api.pet.exceptions.PetVinculadoAgendamentoException;
 import br.ufms.cpcx.api.pet.models.PetModel;
+import br.ufms.cpcx.api.pet.services.AgendamentoService;
 import br.ufms.cpcx.api.pet.services.PetService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -21,9 +23,11 @@ import java.util.Optional;
 @RequestMapping("/v1/pet")
 public class PetController {
     final PetService petService;
+    final AgendamentoService agendamentoService;
 
-    public PetController(PetService petService) {
+    public PetController(PetService petService,  AgendamentoService agendamentoService) {
         this.petService = petService;
+        this.agendamentoService = agendamentoService;
     }
 
     @PostMapping
@@ -80,4 +84,17 @@ public class PetController {
     public ResponseEntity<List<PetModel>> getPetsByTutor(@PathVariable(value = "nomeTutor") String nomeTutor) {
         return ResponseEntity.status(HttpStatus.OK).body(petService.findByNomeTutor(nomeTutor));
     }
+
+    @PostMapping
+    public ResponseEntity<Object> saveAgendamentoForPet(@PathVariable(value="id") Long id, @RequestBody @Valid AgendamentoDTO agendamentoDTO) {
+        Optional<PetModel> petModelOptional = petService.findById(id);
+        if (!petModelOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+        }
+        var agendamentoModel = agendamentoDTO.toModel();
+        agendamentoModel.setPet(petModelOptional.get());
+            return ResponseEntity.status(HttpStatus.CREATED).body(agendamentoService.save(agendamentoModel));
+    }
+
+    @GetMapping("")
 }
