@@ -29,7 +29,7 @@ public class AgendamentoController {
     public ResponseEntity<Object> saveAgendamento(@RequestBody @Valid AgendamentoDTO agendamentoDTO) {
         var petModelOptional = clinicaFacade.petFindById(agendamentoDTO.petId());
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         var agendamentoModel = agendamentoDTO.toModel();
         agendamentoModel.setPet(petModelOptional.get());
@@ -40,7 +40,7 @@ public class AgendamentoController {
     public ResponseEntity<Object> getAgendamentoById(@PathVariable(value = "id") Long id) {
         var agendamentoModelOptional = clinicaFacade.agendamentoFindById(id);
         if (!agendamentoModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento não encontrado.");
         }
         return ResponseEntity.status(HttpStatus.OK).body(agendamentoModelOptional.get());
     }
@@ -55,10 +55,10 @@ public class AgendamentoController {
     public ResponseEntity<Object> deleteAgendamento(@PathVariable(value = "id") Long id) {
         var agendamentoModelOptional = clinicaFacade.agendamentoFindById(id);
         if (!agendamentoModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento não encontrado.");
         }
         clinicaFacade.agendamentoDelete(agendamentoModelOptional.get());
-        return ResponseEntity.status(HttpStatus.OK).body("Agendamento deleted successfully.");
+        return ResponseEntity.status(HttpStatus.OK).body("Agendamento deletado com sucesso.");
     }
 
     @PutMapping("/{id}")
@@ -68,12 +68,12 @@ public class AgendamentoController {
 
         var agendamentoModelOptional = clinicaFacade.agendamentoFindById(id);
         if (!agendamentoModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Agendamento não encontrado.");
         }
 
         var petModelOptional = clinicaFacade.petFindById(agendamentoDTO.petId());
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
 
         var agendamentoModel = agendamentoModelOptional.get();

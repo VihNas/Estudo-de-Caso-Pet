@@ -38,7 +38,7 @@ public class PetController {
     public ResponseEntity<Object> getPetById(@PathVariable(value = "id") Long id) {
         Optional<PetModel> petModelOptional =clinicaFacade.petFindById(id);
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         return ResponseEntity.status(HttpStatus.OK).body(petModelOptional.get());
     }
@@ -50,15 +50,14 @@ public class PetController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> updatePet(@PathVariable(value = "id") Long id,
-                                            @RequestBody @Valid PetDTO petDTO) {
+    public ResponseEntity<Object> updatePet(@PathVariable(value = "id") Long id, @RequestBody @Valid PetDTO petDTO) {
         Optional<PetModel> petModelOptional = clinicaFacade.petFindById(id);
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         var petModel = petDTO.toModel();
         petModel.setId(petModelOptional.get().getId());
-        petModel.setDataCadastro(petModelOptional.get().getDataCadastro()); // mantém a data de criação original
+        petModel.setDataCadastro(petModelOptional.get().getDataCadastro());
         return ResponseEntity.status(HttpStatus.OK).body(clinicaFacade.petSave(petModel));
     }
 
@@ -66,14 +65,14 @@ public class PetController {
     public ResponseEntity<Object> deletePet(@PathVariable(value = "id") Long id) {
         Optional<PetModel> petModelOptional = clinicaFacade.petFindById(id);
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         try {
             clinicaFacade.petDelete(petModelOptional.get());
         } catch (PetVinculadoAgendamentoException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
-        return ResponseEntity.status(HttpStatus.OK).body("Pet deleted successfully.");
+        return ResponseEntity.status(HttpStatus.OK).body("Pet excluído com sucesso.");
     }
 
     @GetMapping("/tutor/{nomeTutor}")
@@ -85,7 +84,7 @@ public class PetController {
     public ResponseEntity<Object> saveAgendamentoForPet(@PathVariable(value="id") Long id, @RequestBody @Valid AgendamentoDTO agendamentoDTO) {
         Optional<PetModel> petModelOptional =clinicaFacade.petFindById(id);
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         var agendamentoModel = agendamentoDTO.toModel();
         agendamentoModel.setPet(petModelOptional.get());
@@ -96,7 +95,7 @@ public class PetController {
     public ResponseEntity<Object> getAgendamentoByPet(@PathVariable(value = "id") Long id) {
         Optional<PetModel> petModelOptional =clinicaFacade.petFindById(id);
         if (!petModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet not found.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Pet não encontrado.");
         }
         return ResponseEntity.status(HttpStatus.OK).body(petModelOptional.get().getAgendamentos());
     }
