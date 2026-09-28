@@ -1,5 +1,6 @@
 package br.ufms.cpcx.api.pet.services;
 
+import br.ufms.cpcx.api.pet.exceptions.PetDuplicadoException;
 import br.ufms.cpcx.api.pet.exceptions.PetVinculadoAgendamentoException;
 import br.ufms.cpcx.api.pet.models.PetModel;
 import br.ufms.cpcx.api.pet.repositories.AgendamentoRepository;
@@ -24,6 +25,15 @@ public class PetService {
 
     @Transactional
     public PetModel save(PetModel petModel) {
+        boolean existe;
+        if (petModel.getId() == null) {
+            existe= petRepository.existsByNomeAndNomeTutor(petModel.getNome(), petModel.getNomeTutor());
+        }else{
+            existe= petRepository.existsByNomeAndNomeTutorAndIdNot(petModel.getNome(), petModel.getNomeTutor(), petModel.getId());
+        }
+        if (existe) {
+            throw new PetDuplicadoException("Já existe um pet com esse nome e esse tutor!");
+        }
         return petRepository.save(petModel);
     }
 

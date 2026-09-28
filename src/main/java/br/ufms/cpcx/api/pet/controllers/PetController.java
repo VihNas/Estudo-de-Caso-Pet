@@ -31,9 +31,6 @@ public class PetController {
 
     @PostMapping
     public ResponseEntity<Object> savePet(@RequestBody @Valid PetDTO petDTO) {
-        if (clinicaFacade.petExistsByNomeAndNomeTutor(petDTO.nome(), petDTO.nomeTutor())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflict: This pet already exists!");
-        }
         return ResponseEntity.status(HttpStatus.CREATED).body(clinicaFacade.petSave(petDTO.toModel()));
     }
 
