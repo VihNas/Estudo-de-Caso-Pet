@@ -1,26 +1,30 @@
-###Cadastrar Pet
+#ID's
+#Manchinha = 402, Banho = 302,tosa
+#Rex = 355, Banho
+
+### Cadastrar pet
 POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "Titi",
-  "especieRaca": "Lhasa-Apso",
-  "idade": "4 anos",
-  "nomeTutor": "Alice",
-  "telefoneTutor": "67977774444",
-  "endereco": "Rua Verde, 12",
+  "nome": "Manchinha",
+  "especieRaca": "Vira-lata",
+  "idade": "2 anos",
+  "nomeTutor": "Maria",
+  "telefoneTutor": "67911112222",
+  "endereco": "Rua Verde, 3",
   "historicoObservacoes": "Nenhuma"
 }
 
-###Buscar pet por id
-GET http://localhost:8080/v1/pet/252
+### Buscar pet por id
+GET http://localhost:8080/v1/pet/402
 Content-Type: application/json
 
 {
 
 }
 
-###Listar pets (paginado)
+### Listar pets (paginado)
 GET http://localhost:8080/v1/pet?size=5&page=0
 Content-Type: application/json
 
@@ -28,51 +32,46 @@ Content-Type: application/json
 
 }
 
-###Atualizar pet
-PUT http://localhost:8080/v1/pet/252
+### Atualizar pet
+# mesmo nome e tutor, so muda a idade -> espera 200 (nao pode dar 409)
+PUT http://localhost:8080/v1/pet/402
 Content-Type: application/json
 
 {
-  "nome": "Titi",
-  "especieRaca": "Lhasa-Apso",
-  "idade": "4 anos",
-  "nomeTutor": "Alice",
-  "telefoneTutor": "67977778888",
-  "endereco": "Rua Verde, 12",
-  "historicoObservacoes": "Sem observações"
+  "nome": "Manchinha",
+  "especieRaca": "Vira-lata",
+  "idade": "2 anos",
+  "nomeTutor": "Maria",
+  "telefoneTutor": "67911112222",
+  "endereco": "Rua Verde, 333",
+  "historicoObservacoes": "Sem observacoes"
 }
 
-###Excluir pet
-DELETE http://localhost:8080/v1/pet/252
-Content-Type: application/json
 
-{
+### AGENDAMENTOS
 
-}
-
-###AGENDAMENTO DE SERVIÇO
-###cadastrar agendamento
+### Cadastrar agendamento
 POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 252,
+  "petId": 402,
   "tipoServico": "BANHO",
-  "dataHorario": "2026-10-01T14:00:00",
+  "dataHorario": "2026-11-10T14:00:00",
   "valor": 80.00,
   "status": "AGENDADO",
-  "observacoes": "Teste de agendamento"
+  "observacoes": "Usar Shampoo Neutro"
 }
 
-###Buscar agendamento por id
-GET http://localhost:8080/v1/agendamento/202
+### Buscar agendamento por id
+GET http://localhost:8080/v1/agendamento/302
 Content-Type: application/json
 
 {
 
 }
 
-###Listar agendamentos
+### Listar agendamentos (paginado)
 GET http://localhost:8080/v1/agendamento?size=5&page=0
 Content-Type: application/json
 
@@ -80,86 +79,111 @@ Content-Type: application/json
 
 }
 
+### Listar os agendamentos de um pet
+GET http://localhost:8080/v1/pet/402/agendamentos
+Content-Type: application/json
+
+{
+
+}
+
 ### Atualizar agendamento
-PUT http://localhost:8080/v1/agendamento/202
+PUT http://localhost:8080/v1/agendamento/302
 Content-Type: application/json
 
 {
-  "petId": 252,
-  "tipoServico": "TOSA",
-  "dataHorario": "2026-10-05T10:00:00",
-  "valor": 90.00,
-  "status": "EM_ANDAMENTO",
-  "observacoes": "Pet calmo durante os procedimentos"
+  "petId": 402,
+  "tipoServico": "BANHO",
+  "dataHorario": "2026-11-12T14:00:00",
+  "valor": 80.00,
+  "status": "AGENDADO",
+  "observacoes": "Pet com Dermatite, usar Shampoo Neutro"
 }
 
-###Excluir agendamento
-DELETE http://localhost:8080/v1/agendamento/202
+
+### CONSULTAS ÚTEIS
+### Consulta util 1: buscar pets por nome do tutor
+GET http://localhost:8080/v1/pet/tutor/Maria
 Content-Type: application/json
 
 {
 
 }
 
+### Consulta util 2: filtrar agendamentos por status
+#troca AGENDADO por EM_ANDAMENTO, CONCLUIDO ou CANCELADO
+GET http://localhost:8080/v1/agendamento/filtro?status=EM_ANDAMENTO
+Content-Type: application/json
 
-### ENDPOINTS ALTERNATIVOS (pet <=> agendamento)
-###Cadastrar agendamento vinculado direto a um pet
-POST http://localhost:8080/v1/pet/252/agendamento
+{
+
+}
+
+### ENDPOINTS ALTERNATIVOS (pet <-> agendamento)
+### Cadastrar agendamento direto pelo pet
+# o petId do corpo é ignorado, so precisa ter algum valor por causa da validação
+POST http://localhost:8080/v1/pet/402/agendamento
 Content-Type: application/json
 
 {
   "petId": 0,
   "tipoServico": "CONSULTA_VETERINARIA",
-  "dataHorario": "2026-11-01T09:00:00",
+  "dataHorario": "2026-12-15T09:00:00",
   "valor": 150.00,
   "status": "AGENDADO",
   "observacoes": "Consulta de rotina"
 }
 
-###list gendamentos de um pet específico
-GET http://localhost:8080/v1/pet/252/agendamentos
+
+### TESTES DE REGRA DE NEGOCIO (exceções)
+
+### Alternativa 1: excluir pet que tem agendamento vinculado => 409 Conflict
+DELETE http://localhost:8080/v1/pet/402
 Content-Type: application/json
 
 {
 
 }
 
-### CONSULTAS UTEIS
-###Consulta Útil 1: Buscar pets por nome do iutor
-GET http://localhost:8080/v1/pet/tutor/Alice
+### Alternativa 2: cadastrar pet duplicado (mesmo nome e tutor) => 409 Conflict
+POST http://localhost:8080/v1/pet
+Content-Type: application/json
+
+{
+  "nome": "Manchinha",
+  "especieRaca": "Vira-lata",
+  "idade": "2 anos",
+  "nomeTutor": "Maria",
+  "telefoneTutor": "67911112222",
+  "endereco": "Rua Verde, 3",
+  "historicoObservacoes": "Nenhuma"
+}
+
+### Alternativa 3: agendar em data que ja passou => 400 Bad Request
+POST http://localhost:8080/v1/agendamento
+Content-Type: application/json
+
+{
+  "petId": 402,
+  "tipoServico": "BANHO",
+  "dataHorario": "2020-01-01T10:00:00",
+  "valor": 50.00,
+  "status": "AGENDADO",
+  "observacoes": "Teste de data passada"
+}
+
+
+### EXCLUSÕES
+###Excluir agendamento
+DELETE http://localhost:8080/v1/agendamento/302
 Content-Type: application/json
 
 {
 
 }
 
-### Consulta Útil 2: filtrar agendamentos por status
-GET http://localhost:8080/v1/agendamento/filtro?status=AGENDADO
-Content-Type: application/json
-
-{
-
-}
-
-###TESTES DE REGRA DE NEGÓCIO (exceções)
-### excluir um pet que tem agendamento vinculado => 409 conflict
-DELETE http://localhost:8080/v1/pet/252
-Content-Type: application/json
-
-{
-
-}
-
-###excluir o agendamento primeiro
-DELETE http://localhost:8080/v1/agendamento/202
-Content-Type: application/json
-
-{
-
-}
-
-###Excluir o mesmo pet agora sem agendamento vinculado => 200 OK
-GET http://localhost:8080/v1/pet/252
+###Excluir pet
+DELETE http://localhost:8080/v1/pet/355
 Content-Type: application/json
 
 {
