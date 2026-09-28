@@ -8,8 +8,11 @@ import br.ufms.cpcx.api.pet.repositories.PetRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,10 +25,15 @@ public class AgendamentoService {
         this.agendamentoRepository = agendamentoRepository;
         this.petRepository = petRepository;
     }
+
     @Transactional
     public AgendamentoModel save(AgendamentoModel agendamentoModel) {
+        if (agendamentoModel.getId() == null && agendamentoModel.getDataHorario().isBefore(LocalDateTime.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Não foi possível agendar um serviço em uma data que já passou.");
+        }
         return agendamentoRepository.save(agendamentoModel);
     }
+
     @Transactional
     public void delete(AgendamentoModel agendamentoModel) {
         agendamentoRepository.delete(agendamentoModel);
@@ -42,4 +50,6 @@ public class AgendamentoService {
     public List<AgendamentoModel> findByStatus(StatusEnum status) {
         return agendamentoRepository.findByStatus(status);
     }
+
+
 }
