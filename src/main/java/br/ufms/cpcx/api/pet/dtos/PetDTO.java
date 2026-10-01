@@ -12,9 +12,9 @@ public record PetDTO (
     @NotBlank @Size (max = 100) String especieRaca,
     @NotBlank @Size (max = 50)  String idade,
     @NotBlank @Size (max = 100) String nomeTutor,
-    @NotBlank @Size (max = 20) String telefoneTutor,
+    @NotBlank @Size (max = 20)  String telefoneTutor,
     @NotBlank @Size (max = 200) String endereco,
-    @NotBlank @Size (max = 300) String historicoObservacoes
+    @NotBlank @Size (max = 500) String historicoObservacoes
 ){
     public PetModel toModel(){
         PetModel petModel = new PetModel();

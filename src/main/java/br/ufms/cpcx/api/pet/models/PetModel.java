@@ -43,12 +43,14 @@ public class PetModel implements Serializable {
     @Column(nullable = false, updatable=false)
     private LocalDate dataCadastro;
 
+    //Relacionamento: com cardinalidade 1 (Pet) para 0..n (Agendamento)
+    // um pet pode ter zero ou varios agendamentos (0..n), mas todo agendamento pertence a um só pet
     @JsonIgnoreProperties("pet")
     @OneToMany(mappedBy = "pet", fetch = FetchType.LAZY)
     @OnDelete(action= OnDeleteAction.CASCADE)
     private List<AgendamentoModel> agendamentos;
 
-    // Preenche a data atual do sistema automaticamente antes do insert no banco
+    // Preenche a data atual do sistema automaticamente antes do insert no BD
     @PrePersist
     public void prePersist() {
         this.dataCadastro = LocalDate.now();

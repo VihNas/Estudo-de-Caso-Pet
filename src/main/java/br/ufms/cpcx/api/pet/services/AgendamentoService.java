@@ -31,6 +31,15 @@ public class AgendamentoService {
         if (agendamentoModel.getId() == null && agendamentoModel.getDataHorario().isBefore(LocalDateTime.now())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Não foi possível agendar um serviço em uma data que já passou.");
         }
+        if (agendamentoModel.getId() != null) {
+            var agendamentoAtual= agendamentoRepository.findById(agendamentoModel.getId());
+            if (agendamentoAtual.isPresent()) {
+                StatusEnum statusAtual = agendamentoAtual.get().getStatus();
+                if ( statusAtual == StatusEnum.CONCLUIDO || statusAtual == StatusEnum.CANCELADO){
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Não é possível alterar um agendamento que já está " + statusAtual + ".");
+                }
+            }
+        }
         return agendamentoRepository.save(agendamentoModel);
     }
 
@@ -50,6 +59,4 @@ public class AgendamentoService {
     public List<AgendamentoModel> findByStatus(StatusEnum status) {
         return agendamentoRepository.findByStatus(status);
     }
-
-
 }

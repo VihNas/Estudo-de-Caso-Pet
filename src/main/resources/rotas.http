@@ -1,18 +1,16 @@
-#ID's
-#Manchinha = 402, Banho = 302,tosa
-#Rex = 355, Banho
+#ID's: Pet: Biscoito = 502
 
 ### Cadastrar pet
 POST http://localhost:8080/v1/pet
 Content-Type: application/json
 
 {
-  "nome": "Manchinha",
-  "especieRaca": "Vira-lata",
-  "idade": "2 anos",
-  "nomeTutor": "Maria",
-  "telefoneTutor": "67911112222",
-  "endereco": "Rua Verde, 3",
+  "nome": "Biscoito",
+  "especieRaca": "Poodle",
+  "idade": "1 anos",
+  "nomeTutor": "Valentina",
+  "telefoneTutor":  "67999999999",
+  "endereco": "Rua Amarelinha, 2",
   "historicoObservacoes": "Nenhuma"
 }
 
@@ -33,7 +31,6 @@ Content-Type: application/json
 }
 
 ### Atualizar pet
-# mesmo nome e tutor, so muda a idade -> espera 200 (nao pode dar 409)
 PUT http://localhost:8080/v1/pet/402
 Content-Type: application/json
 
@@ -55,12 +52,12 @@ POST http://localhost:8080/v1/agendamento
 Content-Type: application/json
 
 {
-  "petId": 402,
-  "tipoServico": "BANHO",
-  "dataHorario": "2026-11-10T14:00:00",
+  "petId": 502,
+  "tipoServico": "TOSA",
+  "dataHorario": "2026-11-11T14:00:00",
   "valor": 80.00,
   "status": "AGENDADO",
-  "observacoes": "Usar Shampoo Neutro"
+  "observacoes": "Serviço ja finalizado"
 }
 
 ### Buscar agendamento por id
@@ -88,21 +85,21 @@ Content-Type: application/json
 }
 
 ### Atualizar agendamento
-PUT http://localhost:8080/v1/agendamento/302
+PUT http://localhost:8080/v1/agendamento/355
 Content-Type: application/json
 
 {
-  "petId": 402,
+  "petId": 502,
   "tipoServico": "BANHO",
-  "dataHorario": "2026-11-12T14:00:00",
-  "valor": 80.00,
+  "dataHorario": "2026-11-11T14:00:00",
+  "valor": 90.00,
   "status": "AGENDADO",
-  "observacoes": "Pet com Dermatite, usar Shampoo Neutro"
+  "observacoes": "Serviço ja finalizado"
 }
 
 
 ### CONSULTAS ÚTEIS
-### Consulta util 1: buscar pets por nome do tutor
+### Consulta útil 1: buscar pets por nome do tutor
 GET http://localhost:8080/v1/pet/tutor/Maria
 Content-Type: application/json
 
@@ -119,7 +116,8 @@ Content-Type: application/json
 
 }
 
-### ENDPOINTS ALTERNATIVOS (pet <-> agendamento)
+### ENDPOINTS ALTERNATIVOS
+
 ### Cadastrar agendamento direto pelo pet
 # o petId do corpo é ignorado, so precisa ter algum valor por causa da validação
 POST http://localhost:8080/v1/pet/402/agendamento
@@ -174,18 +172,20 @@ Content-Type: application/json
 
 
 ### EXCLUSÕES
-###Excluir agendamento
-DELETE http://localhost:8080/v1/agendamento/302
+
+###Excluir Agendamento
+DELETE http://localhost:8080/v1/agendamento/355
 Content-Type: application/json
 
 {
 
 }
 
-###Excluir pet
-DELETE http://localhost:8080/v1/pet/355
+###Excluir Pet
+DELETE http://localhost:8080/v1/pet/452
 Content-Type: application/json
 
 {
 
 }
+
